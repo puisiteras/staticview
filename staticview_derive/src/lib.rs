@@ -41,7 +41,7 @@ pub fn derive_static_view(input: TokenStream) -> TokenStream {
             FieldKind::Str => {
                 let idx = slice_index;
                 extract_calls.push(quote! {
-                    ::static_view::extract_slice_part::<str, u8>(&self.#field_name)
+                    ::staticview::extract_slice_part::<str, u8>(&self.#field_name)
                 });
                 reconstruct.push(quote! {
                     #field_name: core::str::from_utf8_unchecked(
@@ -56,7 +56,7 @@ pub fn derive_static_view(input: TokenStream) -> TokenStream {
             FieldKind::Slice(elem_ty) => {
                 let idx = slice_index;
                 extract_calls.push(quote! {
-                    ::static_view::extract_slice_part::<[#elem_ty], #elem_ty>(&self.#field_name)
+                    ::staticview::extract_slice_part::<[#elem_ty], #elem_ty>(&self.#field_name)
                 });
                 reconstruct.push(quote! {
                     #field_name: core::slice::from_raw_parts(
@@ -75,20 +75,20 @@ pub fn derive_static_view(input: TokenStream) -> TokenStream {
     }
 
     let expanded = quote! {
-        unsafe impl<#lifetime> ::static_view::StaticView for #name<#lifetime> {
+        unsafe impl<#lifetime> ::staticview::StaticView for #name<#lifetime> {
             type Static = #name<'static>;
 
-            fn static_view(&self) -> ::static_view::StaticBox<Self::Static> {
+            fn static_view(&self) -> ::staticview::StaticBox<Self::Static> {
                 let parts = [#(#extract_calls),*];
 
                 unsafe {
-                    let (buf, layout, ptrs) = ::static_view::alloc_and_copy(&parts);
+                    let (buf, layout, ptrs) = ::staticview::alloc_and_copy(&parts);
 
                     let value = #name {
                         #(#reconstruct),*
                     };
 
-                    ::static_view::build_static_box(buf, layout, core::mem::transmute(value))
+                    ::staticview::build_static_box(buf, layout, core::mem::transmute(value))
                 }
             }
         }

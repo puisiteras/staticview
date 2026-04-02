@@ -63,15 +63,7 @@ assert_eq!(owned.seq, 42);
 | Zero overhead for owned fields | Non-slice fields (`usize`, `bool`, etc.) are just copied |
 
 ## Usage
-
-Add to your `Cargo.toml`:
-
-```toml
-[dependencies]
-staticview = { version = "0.1.1", features = ["derive"] }
-```
-
-or run command: `cargo add staticview --features="derive"`
+install staticview: `cargo add staticview --features="derive"`
 
 Annotate any struct that has one lifetime and borrowed slice fields:
 
