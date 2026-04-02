@@ -145,3 +145,10 @@ pub unsafe fn build_static_box<T: 'static>(buf: *const u8, layout: Layout, value
 
 #[cfg(feature = "derive")]
 pub use staticview_derive::StaticView;
+
+#[cfg(feature = "serde")]
+impl<T: serde::Serialize> serde::Serialize for StaticBox<T> {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        self.value.serialize(serializer)
+    }
+}

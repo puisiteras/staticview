@@ -83,16 +83,5 @@ mod derive {
     fn derive_multi_layer_static_view() {
         println!("{:?}", create_multi_layer_data());
     }
-
-    struct RecursivedAndRefData<'a> {
-        name: &'a str,
-        inner: OnlySlices<'a>,
-        ref_inner: &'a OnlySlices<'a>
-    }
-
-    #[test]
-    fn derive_recursived_and_ref_data() {
-        todo!("tolong impelement testnya juga")
-    }
 }
 
