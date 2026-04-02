@@ -13,5 +13,5 @@ categories = ["no-std"]
 derive = ["dep:staticview_derive"]
 
 [dependencies]
-# staticview_derive = { path = "../staticview_derive", optional = true }
-staticview_derive = { version = "0.1.0", optional = true }
+staticview_derive = { path = "../staticview_derive", optional = true }
+# staticview_derive = { version = "0.1.0", optional = true }
