@@ -32,6 +32,9 @@ impl<T> Deref for StaticBox<T> {
     }
 }
 
+unsafe impl<T: Send> Send for StaticBox<T> {}
+unsafe impl<T: Sync> Sync for StaticBox<T> {}
+
 impl<T: fmt::Debug> fmt::Debug for StaticBox<T> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         fmt::Debug::fmt(&self.value, f)

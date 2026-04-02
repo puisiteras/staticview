@@ -1,6 +1,6 @@
 [package]
 name = "staticview"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 description = "Turn any borrowed struct into a self-owning `'static` version — all slice data packed into a single heap allocation, no cloning strings into `String`, no `Vec` overhead. Just raw, flat memory."
 license = "MIT"
