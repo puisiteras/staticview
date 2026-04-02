@@ -131,4 +131,4 @@ pub unsafe fn build_static_box<T: 'static>(buf: *const u8, layout: Layout, value
 }
 
 #[cfg(feature = "derive")]
-pub use static_view_derive::StaticView;
+pub use staticview_derive::StaticView;

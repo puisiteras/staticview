@@ -1,10 +1,3 @@
-[package]
-name = "staticview"
-version = "0.1.0"
-edition = "2024"
-
-[features]
-derive = ["dep:staticview_derive"]
-
-[dependencies]
-staticview_derive = { path = "staticview_derive", optional = true }
+[workspace]
+members = ["staticview", "staticview_derive"]
+resolver = "2"

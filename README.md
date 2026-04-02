@@ -1,4 +1,4 @@
-# static-view
+# staticview
 
 **Erase lifetimes. Keep the data. One allocation.**
 
