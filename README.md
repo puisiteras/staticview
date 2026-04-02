@@ -68,8 +68,10 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-static-view = { version = "0.1", features = ["derive"] }
+staticview = { version = "0.1.0", features = ["derive"] }
 ```
+
+or run command: `cargo add staticview --features="derive"`
 
 Annotate any struct that has one lifetime and borrowed slice fields:
 
