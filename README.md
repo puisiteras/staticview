@@ -68,7 +68,7 @@ Add to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-staticview = { version = "0.1.0", features = ["derive"] }
+staticview = { version = "0.1.1", features = ["derive"] }
 ```
 
 or run command: `cargo add staticview --features="derive"`

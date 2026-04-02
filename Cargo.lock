@@ -22,7 +22,7 @@ dependencies = [
 
 [[package]]
 name = "staticview"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "staticview_derive 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
