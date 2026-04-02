@@ -1,6 +1,6 @@
 [package]
 name = "staticview_derive"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 description = "proc-macro derive for `staticview` crate"
 license = "MIT"

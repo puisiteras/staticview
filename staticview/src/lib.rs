@@ -3,6 +3,7 @@
 extern crate alloc;
 
 use alloc::alloc::{Layout, alloc, dealloc};
+use core::fmt;
 use core::ops::Deref;
 
 pub struct SlicePart {
@@ -28,6 +29,18 @@ impl<T> Deref for StaticBox<T> {
     type Target = T;
     fn deref(&self) -> &T {
         &self.value
+    }
+}
+
+impl<T: fmt::Debug> fmt::Debug for StaticBox<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Debug::fmt(&self.value, f)
+    }
+}
+
+impl<T: fmt::Display> fmt::Display for StaticBox<T> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&self.value, f)
     }
 }
 
