@@ -24,12 +24,23 @@ dependencies = [
 name = "staticview"
 version = "0.1.0"
 dependencies = [
- "staticview_derive",
+ "staticview_derive 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
 ]
 
 [[package]]
 name = "staticview_derive"
 version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
+]
+
+[[package]]
+name = "staticview_derive"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "26baf5b14fbfe3856250b5f1473b87f94a70a8917992ffe5f6bf6899cb6960f4"
 dependencies = [
  "proc-macro2",
  "quote",
