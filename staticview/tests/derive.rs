@@ -5,7 +5,7 @@ mod derive {
     
     use staticview::{StaticBox, StaticView};
     
-    #[derive(Debug, Clone, StaticView)]
+    #[derive(Debug, StaticView)]
     struct TestDerive<'a> {
         name: Cow<'a, str>,
         vector: &'a [u16],
@@ -21,6 +21,7 @@ mod derive {
             owned_data: "yee".to_string(),
             score: 99,
         };
+
     
         let boxed = t.static_view();
         // Deref lets us access fields directly
@@ -45,7 +46,7 @@ mod derive {
         assert_eq!(boxed.score, 0);
     }
     
-    #[derive(Debug, Clone, Copy, StaticView)]
+    #[derive(Debug, StaticView)]
     struct OnlySlices<'a> {
         a: &'a [u64],
         b: &'a str,

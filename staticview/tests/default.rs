@@ -10,7 +10,7 @@ struct TestManual<'a> {
 unsafe impl<'a> StaticView for TestManual<'a> {
     type Static = TestManual<'static>;
 
-    fn static_view(&self) -> StaticBox<Self::Static> {
+    fn static_view(self) -> StaticBox<Self::Static> {
         let parts = [
             extract_slice_part::<str, u8>(&self.name),
             extract_slice_part::<[u16], u16>(&self.vector),

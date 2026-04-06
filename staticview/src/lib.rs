@@ -31,6 +31,13 @@ impl<T> Deref for StaticBox<T> {
         &self.value
     }
 }
+unsafe impl<T: 'static> StaticView for StaticBox<T> {
+    type Static = T;
+
+    fn static_view(self) -> StaticBox<Self::Static> {
+        self
+    }
+}
 
 unsafe impl<T: Send> Send for StaticBox<T> {}
 unsafe impl<T: Sync> Sync for StaticBox<T> {}
@@ -84,7 +91,7 @@ fn padding_needed(offset: usize, align: usize) -> usize {
 /// reconstructed from pointers into the `StaticBox`'s owned allocation.
 pub unsafe trait StaticView {
     type Static: 'static;
-    fn static_view(&self) -> StaticBox<Self::Static>;
+    fn static_view(self) -> StaticBox<Self::Static>;
 }
 
 /// Allocate a single buffer and copy `N` slice parts into it.

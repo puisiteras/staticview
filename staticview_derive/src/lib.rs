@@ -68,17 +68,12 @@ pub fn derive_static_view(input: TokenStream) -> TokenStream {
             }
             FieldKind::Cow => {
                 reconstruct.push(quote! {
-                    #field_name: self.#field_name.clone().into_owned().into()
-                });
-            }
-            FieldKind::StaticBox => {
-                reconstruct.push(quote! {
-                    #field_name: self.#field_name.static_view()
+                    #field_name: Cow::Owned(self.#field_name.into_owned())
                 });
             }
             FieldKind::Owned => {
                 reconstruct.push(quote! {
-                    #field_name: self.#field_name.clone()
+                    #field_name: self.#field_name
                 });
             }
         }
@@ -88,7 +83,7 @@ pub fn derive_static_view(input: TokenStream) -> TokenStream {
         unsafe impl<#lifetime> ::staticview::StaticView for #name<#lifetime> {
             type Static = #name<'static>;
 
-            fn static_view(&self) -> ::staticview::StaticBox<Self::Static> {
+            fn static_view(self) -> ::staticview::StaticBox<Self::Static> {
                 let parts = [#(#extract_calls),*];
 
                 unsafe {
@@ -111,7 +106,6 @@ enum FieldKind {
     Str,
     Slice(Type),
     Cow,
-    StaticBox,
     Owned,
 }
 
@@ -131,13 +125,8 @@ fn classify_field(ty: &Type) -> FieldKind {
     }
     if let Type::Path(p) = ty {
         if let Some(seg) = p.path.segments.last() {
-            // Cow<'_, B>
             if seg.ident == "Cow" {
                 return FieldKind::Cow;
-            }
-            // StaticBox<T>
-            if seg.ident == "StaticBox" {
-                return FieldKind::StaticBox;
             }
         }
     }
